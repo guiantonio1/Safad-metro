@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+    <form action="" onsubmit="return processarFormulario()">
+
+        <input type="text" id="tarefa" placeholder="Informe uma tarefa...">
+        <br>
+        <input type="number" id="prioridade" placeholder="Informe uma prioridade...">
+
+        <input type="submit" value="enviar!">
+
+    </form>
+
+    <h2>Tarefas Cadastradas</h2>
+    
+    <ul id="tarefas-cadastradas">
+        <!-- As tarefas serão inseridas aqui com JS -->
+    </ul>
+
+    <script>
+        let tarefa_elem = document.querySelector("#tarefa");
+        let prioridade_elem = document.querySelector("#prioridade");
+
+        let ul_elem = document.querySelector("#tarefas-cadastradas");
+
+        function processarFormulario(){
+            
+
+            let tarefa = tarefa_elem.value;
+            let prioridade = prioridade_elem.value;
+
+            if (tarefa === "") {
+                alert("nao pode ser vazio");
+                return false;
+            }
+
+            if (prioridade < 0 || prioridade > 10) {
+                alert("prioridade deve estar no intervalo de 0 a 10");
+                return false;
+            }
+
+            // criar um elemento que ainda não existe
+            let li = document.createElement("li");
+            li.textContent = tarefa;
+
+            ul_elem.appendChild(li);
+
+            localStorage.setItem("chave", "um valor que quero armazenar");
+            localStorage.setItem("tarefa", tarefa);
+
+            return false;
+
+        }
+
+
+    </script>
+</body>
+</html>
